@@ -1,9 +1,10 @@
-a{ pkgs, lib, inputs, ... }:
+{ pkgs, lib, inputs, ... }:
 
 {
   imports = [
     inputs.noctalia.homeModules.default
-    inputs.vicinae.homeManagerModules.default
+  inputs.vicinae.homeManagerModules.default
+  inputs.umbriel.homeModules.default
     ./modules/home/sync-configs.nix
     ./modules/home/noctalia.nix
     ./modules/home/vicinae.nix
