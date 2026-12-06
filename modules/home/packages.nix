@@ -55,6 +55,8 @@
 
 	fresh-editor
     
+    
+    
   ] ++ [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     #inputs.kimi-cli.packages.${pkgs.stdenv.hostPlatform.system}.default

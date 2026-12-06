@@ -1,0 +1,6 @@
+{ ... }:
+{
+  programs.umbriel = {
+    enable = true;
+  };
+}

@@ -1,5 +1,7 @@
 { pkgs, inputs, ... }:
 {
+imports = [ inputs.umbriel.nixosModules.default ];
+
   nixpkgs.overlays = [
   inputs.millennium.overlays.default
   (final: prev: {
@@ -28,4 +30,6 @@
   };
 
   programs.nixos-cli.enable = true;
+  
+  
 }

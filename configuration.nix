@@ -22,7 +22,7 @@ in
     
 
   # Managed by the `nn` helper (updates label + git commit). Do not edit manually.
-  system.nixos.label = "allWork_";
+  system.nixos.label = "umbriel_";
   
   environment.systemPackages = [ discord-with-bd ];
 
@@ -41,6 +41,7 @@ in
     ./modules/system/users.nix
     ./modules/system/packages.nix
     ./modules/system/qmk.nix
+    ./modules/system/umbriel.nix
     #./modules/system/vm.nix
 
   ];
@@ -77,6 +78,9 @@ security.polkit.extraConfig = ''
     }
   });
 '';
+
+services.gvfs.enable = true;
+services.udev.packages = [ pkgs.libmtp ];
   
 
   system.stateVersion = "25.11";
