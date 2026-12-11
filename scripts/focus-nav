@@ -1,6 +1,20 @@
+
 #!/usr/bin/env bash
 # użycie: focus-nav left|right
-if [ "$(niri msg --json focused-window | jq -r '.is_floating // false')" = "true" ]; then
-    niri msg action switch-focus-between-floating-and-tiling
+set -euo pipefail
+
+direction="${1:-}"
+
+case "$direction" in
+  left|right) ;;
+  *)
+    echo "Użycie: focus-nav left|right" >&2
+    exit 1
+    ;;
+esac
+
+if umbriel focused-window --json 2>/dev/null | jq -e '.floating == true' >/dev/null; then
+    umbriel msg window-focus-switch-floating
 fi
-niri msg action focus-column-"$1"
+
+umbriel msg "window-focus-$direction"

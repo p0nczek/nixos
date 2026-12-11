@@ -1,23 +1,19 @@
-{ pkgs, lib, ... }:
-let
-  niriSession = pkgs.writeShellScript "niri-session" ''
-    export XKB_CONFIG_EXTRA_PATH=/etc/xkb
-    exec niri
-  '';
-in
+
+{ pkgs, inputs, ... }:
 {
-  programs.niri.enable = true;
-  programs.xwayland.enable = true;
+
+  #programs.umbriel.enable = true;
+  #programs.xwayland.enable = true;
 
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${niriSession}";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-umbriel";
         user = "greeter";
       };
       initial_session = {
-        command = "${niriSession}";
+        command = "start-umbriel";
         user = "shin";
       };
     };
@@ -28,30 +24,14 @@ in
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
   };
+
   i18n.inputMethod = {
-  enable = true;
-  type = "ibus";
-  ibus.engines = with pkgs.ibus-engines; [ uniemoji ];
-};
+    enable = true;
+    type = "ibus";
+    ibus.engines = with pkgs.ibus-engines; [ uniemoji ];
+  };
 
   security.pam.services.greetd.enableGnomeKeyring = true;
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-wlr
-      pkgs.xdg-desktop-portal-gtk
-    ];
-    config = {
-      niri = {
-        default = lib.mkForce [ "wlr" "gtk" ];
-        "org.freedesktop.impl.portal.ScreenCast"   = [ "wlr" ];
-        "org.freedesktop.impl.portal.Screenshot"   = [ "wlr" ];
-        "org.freedesktop.impl.portal.Access"       = [ "gtk" ];
-        "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
-      };
-    };
-  };
 
   services.gnome.evolution-data-server.enable = true;
   services.printing.enable = true;

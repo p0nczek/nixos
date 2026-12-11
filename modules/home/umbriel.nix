@@ -4,14 +4,17 @@
   home.file.".config/xkb/rules/evdev".source = ../../xkb/evdev;
   home.file.".config/xkb/symbols/plde".source = ../../xkb/plde;
 
+
   programs.umbriel = {
     enable = true;
 
     settings = {
+      include.optional.files = ["/home/shin/.config/umbriel/noctalia-colors.toml"];
+      
       general = {
         # Ctrl is from your example for a nested/test session.
         # For a normal native session, change this to "Super".
-        mod_key = "Ctrl";
+        
         show_cheatsheet = false;
 
         autostart = [
@@ -50,19 +53,19 @@
           mode = "1920x1080@143.980";
           scale = 1.0;
           transform = "90";
-          position = [ 0 0 ];
+          position = [ 2560 0 ];
           layout.scrolling.default_extent_fraction = 1.0;
         };
         "DP-1" = {
           mode = "2560x1440@144.000";
           scale = 1.0;
           transform = "180";
-          position = [ 1080 0 ];
+          position = [ 0 0 ];
         };
         "HDMI-A-2" = {
           mode = "2560x1440@59.951";
           scale = 1.3;
-          position = [ 0 1080 ];
+          position = [ 0 2560 ];
         };
       };
 
@@ -74,6 +77,8 @@
           default_extent_fraction = 0.3333;
         };
       };
+
+
 
       window_rule = [
         {
@@ -101,87 +106,34 @@
         }
         {
           match.app_id = "^zen$";
-          match.title = "^YouTube$";
+          match.title = "YouTube — Zen Browser$";
           opacity = 1.0;
         }
         {
           match.app_id = "^org\\.telegram\\.desktop$";
           default_floating = true;
-          default_floating_size_px = {
-            width = 700;
-            height = 1000;
-          };
-        }
+      }
+        
       ];
+      
+      overview.spread = {
+        all_workspaces = true;
+        all_outputs = true;
+        #workspace_strip = true;
+      };
+    hot_corners.top_left = {
+enabled = true;
+delay_ms = 50;
+action = "overview-open spread";
+};
 
       appearance = {
         prefer_no_csd = true;
         corner_radius = 20;
       };
 
-      colors = {
-        shadow = "#120f1870";
-        insert_hint = "#c7a1d880";
-        border = {
-          focused = "#c7a1d8";
-          unfocused = "#1c1822";
-          outer = "#1c1822";
-        };
-        tab_bar = {
-          background = "#1c1822";
-          text = "#1c1822";
-          active = "#c7a1d8";
-          active_text = "#1c1822";
-          active_unfocused = "#792b9b";
-          active_unfocused_text = "#c7a1d8";
-          urgent = "#e9899d";
-          urgent_text = "#1c1822";
-        };
-        overview.badge = "#c7a1d8";
-        warning = "#e9899d";
-        error = "#e9899d";
-      };
-
       animation = {
         enabled = true;
-        windows_in = {
-          enabled = true;
-          duration_ms = 200;
-          curve = "easeout";
-          style = "fade";
-        };
-        windows_out = {
-          enabled = true;
-          duration_ms = 200;
-          curve = "easeout";
-          style = "fade";
-        };
-        windows_move = {
-          enabled = true;
-          curve = "spring:1,800";
-        };
-        windows_resize = {
-          enabled = true;
-          curve = "spring:1,1000";
-        };
-        windows_opacity = {
-          enabled = true;
-          curve = "spring:1,900";
-        };
-        workspaces = {
-          enabled = true;
-          style = "slide";
-          curve = "spring:1,1000";
-        };
-        overview = {
-          enabled = true;
-          curve = "spring:1,900";
-          workspace_curve = "spring:1,900";
-        };
-        border = {
-          enabled = true;
-          curve = "spring:1,900";
-        };
       };
 
       keybinds = {
@@ -190,7 +142,7 @@
           repeat = false;
         };
         "Alt+K" = {
-          action = "spawn /etc/profiles/per-user/shin/bin/zen --new-window https://www.kimi.com/?chat_enter_method=new_chat";
+          action = "spawn /etc/profiles/per-user/shin/bin/zen --new-window https://www.kimi.ai/?chat_enter_method=new_chat";
           repeat = false;
         };
         "Alt+C" = {
@@ -206,7 +158,7 @@
           repeat = false;
         };
         "Mod+Backspace" = {
-          action = "spawn nautilus";
+          action = "spawn luciole";
           repeat = false;
         };
         "Alt+E" = {
@@ -217,7 +169,7 @@
           action = "spawn /etc/nixos/scripts/toggle-app org.telegram.desktop Telegram";
           repeat = false;
         };
-        "Ctrl+Tab" = {
+        "Mod+Tab" = {
           action = "spawn kitty";
           repeat = false;
         };
@@ -225,7 +177,7 @@
           action = "spawn vicinae toggle";
           repeat = false;
         };
-        "Ctrl+Q" = {
+        "Mod+Q" = {
           action = "window-close";
           repeat = false;
         };
@@ -298,6 +250,7 @@
         "Mod+WheelLeft" = "window-focus-left";
         "Mod+I" = "workspace-next";
         "Mod+E" = "workspace-previous";
+        "Mod+Shift+O" = { action = "overview-toggle"; repeat = false; };
 
         # Kept as-is; these helpers may still call Niri IPC internally.
         "Mod+N" = "spawn /etc/nixos/scripts/focus-nav right";
@@ -311,6 +264,12 @@
         "Mod+Shift+E" = "window-move-to-workspace-previous";
         "Mod+Shift+N" = "column-move-right";
         "Mod+Shift+A" = "column-move-left";
+        
+        #"Ctrl+Shift+S" = { action = "spawn grim -g \"$(slurp)\" screenshot.png"; repeat = false; };
+"ctrl+shift+S" = {
+  action = "spawn sh -c 'grim -g \"$(slurp)\" - | wl-copy -t image/png'";
+  repeat = false;
+};
 
         # Niri's toggle-window-rule-opacity and screenshot actions have no
         # direct matching Umbriel actions in the documented action list.

@@ -22,7 +22,7 @@ in
     
 
   # Managed by the `nn` helper (updates label + git commit). Do not edit manually.
-  system.nixos.label = "umbriel_";
+  system.nixos.label = "umbriel-fast-fertig_";
   
   environment.systemPackages = [ discord-with-bd ];
 

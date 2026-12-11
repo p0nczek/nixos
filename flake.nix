@@ -51,9 +51,14 @@
         inputs.nixpkgs.follows = "nixpkgs";  
       };
       
-      umbriel = {
-  url = "github:noctalia-dev/umbriel";
-};
+      luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+    
+     umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+    
     
     
   };

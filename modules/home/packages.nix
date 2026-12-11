@@ -1,5 +1,7 @@
 { pkgs, inputs, ... }:
 {
+    
+
 
   home.packages = with pkgs; [
     reaper 
@@ -19,6 +21,8 @@
     obs-studio-plugins.wlrobs 
     #losslesscut-bin 
     slurp
+    grim
+    wl-clipboard
 
     telegram-desktop 
     #discord
@@ -54,6 +58,7 @@
     
 
 	fresh-editor
+    
     
     
     

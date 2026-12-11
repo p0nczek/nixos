@@ -1,13 +1,16 @@
 { pkgs, inputs, ... }:
 {
-imports = [ inputs.umbriel.nixosModules.default ];
+  imports = [
+    inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
+  ];
 
   nixpkgs.overlays = [
-  inputs.millennium.overlays.default
-  (final: prev: {
-    quickshell = prev.quickshell.override { withHyprland = false; };
-  })
-    ];
+    inputs.millennium.overlays.default
+    (final: prev: {
+      quickshell = prev.quickshell.override { withHyprland = false; };
+    })
+  ];
 
   programs.steam = {
     enable = true;
@@ -30,6 +33,7 @@ imports = [ inputs.umbriel.nixosModules.default ];
   };
 
   programs.nixos-cli.enable = true;
-  
-  
+
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 }
