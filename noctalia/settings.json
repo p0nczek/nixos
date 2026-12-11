@@ -114,15 +114,12 @@
                     "useCustomFont": false
                 },
                 {
-                    "displayMode": "forceOpen",
-                    "iconColor": "none",
-                    "id": "KeyboardLayout",
-                    "showIcon": true,
-                    "textColor": "none"
-                },
-                {
                     "iconColor": "none",
                     "id": "NightLight"
+                },
+                {
+                    "id": "Spacer",
+                    "width": 20
                 }
             ],
             "left": [
@@ -270,7 +267,7 @@
     },
     "colorSchemes": {
         "darkMode": true,
-        "generationMethod": "content",
+        "generationMethod": "muted",
         "manualSunrise": "06:30",
         "manualSunset": "18:30",
         "monitorForColors": "DP-1",
@@ -688,6 +685,10 @@
             {
                 "enabled": true,
                 "id": "discord"
+            },
+            {
+                "enabled": true,
+                "id": "vicinae"
             }
         ],
         "enableUserTheming": true
