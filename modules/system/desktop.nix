@@ -28,6 +28,11 @@ in
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
   };
+  i18n.inputMethod = {
+  enable = true;
+  type = "ibus";
+  ibus.engines = with pkgs.ibus-engines; [ uniemoji ];
+};
 
   security.pam.services.greetd.enableGnomeKeyring = true;
 
