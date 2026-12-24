@@ -65,13 +65,13 @@
         "HDMI-A-2" = {
           mode = "2560x1440@59.951";
           scale = 1.3;
-          position = [ 0 2560 ];
+          position = [ 0 1440 ];
         };
       };
 
       layout = {
         gap = 16;
-        extent_presets = [ 1.0 0.6666 0.3333 ];
+        extent_presets = [ 1.0 0.3333  ];
         scrolling = {
           center_focused = "never";
           default_extent_fraction = 0.3333;
@@ -162,7 +162,7 @@ action = "overview-open spread";
           repeat = false;
         };
         "Alt+E" = {
-          action = "spawn /etc/nixos/scripts/toggle-app discord discord";
+          action = "spawn serein";
           repeat = false;
         };
         "Alt+N" = {
@@ -237,6 +237,7 @@ action = "overview-open spread";
           action = "spawn noctalia-shell ipc call media playPause";
           allow_when_locked = true;
         };
+        
 
         "Mod+WheelDown" = {
           action = "workspace-next";

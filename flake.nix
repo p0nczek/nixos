@@ -58,6 +58,10 @@
      umbriel = {
       url = "github:noctalia-dev/umbriel";
     };
+     serein = {
+      url = "github:ViceVerse-cz/Serein";
+    };
+    
     
     
     

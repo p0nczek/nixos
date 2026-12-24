@@ -1,5 +1,6 @@
 xkb_symbols "plde" {
   include "us(basic)"
+  include "inet(evdev)"
   name[Group1] = "PL+DE via F13-F24 + ScrollLock";
 
   replace key <FK13> { [ aogonek,    Aogonek    ] };
