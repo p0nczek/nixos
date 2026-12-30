@@ -44,6 +44,7 @@
     "tpm_tis.force=0"
     "tpm_crb.force=0"
     "nvidia-drm.modeset=1"
+    "nvidia.NVreg_EnableGpuFirmware=0" 
   ];
 
   # Blacklist modułów TPM — tylko gdy realnie nie masz żadnych urządzeń LUKS

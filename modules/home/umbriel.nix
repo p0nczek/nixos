@@ -52,8 +52,8 @@
         "DP-2" = {
           mode = "1920x1080@143.980";
           scale = 1.0;
-          transform = "90";
-          position = [ 2560 0 ];
+          transform = "180";
+          position = [ 300 1440 ];
           layout.scrolling.default_extent_fraction = 1.0;
         };
         "DP-1" = {
@@ -63,9 +63,9 @@
           position = [ 0 0 ];
         };
         "HDMI-A-2" = {
-          mode = "2560x1440@59.951";
-          scale = 1.3;
-          position = [ 0 1440 ];
+          mode = "1280x800@59.951";
+          scale = 1.0;
+          position = [ 2560 0 ];
         };
       };
 

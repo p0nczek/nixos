@@ -1,30 +1,11 @@
 { config, pkgs, lib, inputs, ... }:
-let
-  betterdiscord-asar = pkgs.fetchurl {
-    url = "https://github.com/BetterDiscord/BetterDiscord/releases/latest/download/betterdiscord.asar";
-    sha256 = "sha256-P5yaFYiBPdO07h9XMVfam5PbR0KG/QooYDsOP6/nFlU==";
-  };
-
- discord-with-bd = pkgs.discord.override {
-  unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      CORE="$out/opt/Discord/modules/discord_desktop_core"
-      install -Dm444 ${betterdiscord-asar} "$out/opt/Discord/betterdiscord.asar"
-      echo "require('$out/opt/Discord/betterdiscord.asar');" > "$CORE/index.js.new"
-      cat "$CORE/index.js" >> "$CORE/index.js.new"
-      mv "$CORE/index.js.new" "$CORE/index.js"
-    '';
-  });
-};
-in
 {
 
     
 
   # Managed by the `nn` helper (updates label + git commit). Do not edit manually.
-  system.nixos.label = "ee_";
+  system.nixos.label = "update_";
   
-  environment.systemPackages = [ discord-with-bd ];
 
   imports = [
     ./hardware-configuration.nix
@@ -82,6 +63,7 @@ security.polkit.extraConfig = ''
 services.gvfs.enable = true;
 services.udev.packages = [ pkgs.libmtp ];
   
+hardware.uinput.enable = true;
 
   system.stateVersion = "25.11";
 }

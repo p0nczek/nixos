@@ -6,7 +6,7 @@
     isNormalUser = true;
     description = "shin";
     shell = pkgs.zsh;
-    extraGroups = [ "networkmanager" "wheel" "audio" "i2c" "video" ];
+    extraGroups = [ "networkmanager" "wheel" "audio" "i2c" "video" "uinput" "input" ];
     packages = with pkgs; [];
   };
 

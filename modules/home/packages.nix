@@ -25,7 +25,7 @@
     wl-clipboard
 
     telegram-desktop 
-    #discord
+    discord
 
     obsidian 
     anki-bin 

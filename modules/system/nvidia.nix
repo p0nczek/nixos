@@ -6,7 +6,7 @@
     powerManagement.enable = false;  # false, chyba że masz problemy po suspend/resume
     open = true;                     # ZMIANA: RTX 3060 (Ampere) w pełni wspiera open module
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package = config.boot.kernelPackages.nvidiaPackages.production;
   };
   hardware.nvidia.nvidiaPersistenced = true;
 

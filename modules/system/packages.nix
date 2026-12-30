@@ -32,7 +32,6 @@
     glib
 
     android-tools
-    better-adb-sync
     v4l-utils
 
     gpu-screen-recorder-gtk

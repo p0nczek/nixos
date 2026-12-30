@@ -46,10 +46,10 @@
         inputs.nixpkgs.follows = "nixpkgs";  
       };
       
-      millennium = {
-        url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-        inputs.nixpkgs.follows = "nixpkgs";  
-      };
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium/d6a7822a43744b6290a0e059bdd032d9b9a2ec94?dir=packages/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };    
       
       luciole = {
       url = "github:noctalia-dev/luciole";
@@ -65,6 +65,7 @@
     
     
     
+    
   };
 
   
@@ -73,27 +74,28 @@
   #  OUTPUTS
   # ============================================================================
   outputs = inputs@{ nixpkgs, home-manager, noctalia, zen-browser, kimi-cli, nixos-cli, qmk_firmware, ... }:
-    let
-      system = "x86_64-linux";
-    in
-    {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
+  let
+    system = "x86_64-linux";
+  in
+  {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./configuration.nix
 
-          nixos-cli.nixosModules.nixos-cli
+        nixos-cli.nixosModules.nixos-cli
 
-          # Home Manager as a NixOS module
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.shin = import ./home.nix;
-          }
-        ];
-      };
+
+        # Home Manager as a NixOS module
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.users.shin = import ./home.nix;
+        }
+      ];
     };
+  };
 }

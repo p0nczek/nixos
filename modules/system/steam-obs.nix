@@ -36,4 +36,14 @@
 
   programs.luciole.enable = true;
   services.gvfs.enable = true;
+  
+  services.sunshine = {
+  enable = true;
+  autoStart = true;
+  capSysAdmin = true;
+  openFirewall = true;
+};
+services.sunshine.settings = {
+  csrf_allowed_origins = "https://192.168.1.111:47990,https://localhost:47990";
+};
 }
